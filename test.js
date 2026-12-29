@@ -46,7 +46,7 @@ const client = () => {
   await new Promise(r => telegram.listen(0, r));
   const server = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', 'server.js'], {
     cwd: __dirname, stdio: ['ignore', 'ignore', 'inherit'],
-    env: { ...process.env, PORT, DATABASE_URL: path.join(dir, 'nova.db'), JWT_SECRET: 'test', TELEGRAM_BOT_TOKEN: 'T', OWNER_TELEGRAM_ID: '1', GUEST_MS: '1500', TELEGRAM_API: `http://127.0.0.1:${telegram.address().port}` }
+    env: { ...process.env, PORT, DATABASE_URL: path.join(dir, 'nova.db'), JWT_SECRET: 'test', TELEGRAM_BOT_TOKEN: 'T', OWNER_TELEGRAM_ID: '1', ADMIN_TELEGRAM_IDS: '7', GUEST_MS: '1500', TELEGRAM_API: `http://127.0.0.1:${telegram.address().port}` }
   });
   try {
     for (let i = 0; i < 100; i++) { try { await fetch(`http://127.0.0.1:${PORT}/api/status`); break; } catch { await sleep(50); } }
@@ -146,8 +146,32 @@ const client = () => {
     await user('/api/avatar', { data: 'data:image/jpeg;base64,/9j/4AAQ' });
     await user((await user('/api/me')).avatar);
 
+    await tg(7, { text: '/pro buyer1 buyerpass1 12' });
+    await sleep(200);
+    assert.ok(sent.some(x => String(x.chat_id) === '7' && /buyer1 آماده/.test(x.text)));
+    assert.match(await tg(7, { text: '/pro arya hacked12345 1' }), /قابل استفاده نیست/);
+    assert.match(await tg(7, { text: '/pro owner hacked12345 1' }), /قابل استفاده نیست/);
+    assert.match(await tg(7, { text: '/users' }), /دستور فروشنده/);
+    assert.match(await tg(7, { text: '/ban 2' }), /دستور فروشنده/);
+    assert.ok(sent.some(x => String(x.chat_id) === '1' && /buyer1/.test(x.text)));
+    await client()('/api/auth/pro', { username: 'buyer1', password: 'buyerpass1' });
+    await owner('/api/block', { userId, on: true });
+    await owner('/api/send', { chatId: pv, body: 'پیام مالک' });
+    await user('/api/send', { chatId: pv, body: 'x' }, 403);
+    await owner('/api/block', { userId, on: false });
+    await pro('/api/block', { userId, on: true });
+    await pro('/api/send', { chatId: pp, body: 'x' }, 403);
+    await pro('/api/block', { userId, on: false });
+
+    assert.equal((await pro('/api/profile?id=' + userId)).phone, null);
+    assert.equal((await owner('/api/profile?id=' + userId)).phone, '09121234567');
+    await user('/api/privacy', { showPhone: true, hideSeen: true });
+    const shown = await pro('/api/profile?id=' + userId);
+    assert.deepEqual([shown.phone, shown.lastSeen, shown.online, shown.bio], ['09121234567', null, false, 'hi']);
+
     await guest('/api/auth/guest', {});
     await guest('/api/me');
+    assert.equal((await guest('/api/profile?id=' + userId)).phone, null);
     await sleep(1600);
     await guest('/api/me', null, 401);
 

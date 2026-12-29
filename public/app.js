@@ -4,12 +4,12 @@ const ART_STICKERS = ["👑 سلطان","⚡ طوفانی","🔥 بمب انرژ
 const L = {
   fa: { normal: 'ورود عادی', guest: 'ورود مهمان', pro: 'ورود پرو', owner: 'راه‌اندازی مالک', phone: 'شماره موبایل', code: 'کد ۱۰ رقمی', user: 'نام کاربری', pass: 'رمز عبور', enter: 'ورود', back: 'بازگشت',
     hint: 'در ربات تلگرام /start بزنید و شماره خود را بفرستید. شماره و گزارش ورود برای مالک قابل مشاهده است.', chats: 'چت‌ها', contacts: 'مخاطبین', calls: 'تماس‌ها', settings: 'تنظیمات',
-    all: 'همه', group: 'گروه', channel: 'کانال', saved: 'ذخیره‌ها', new: 'ساخت گروه/کانال', join: 'پیوستن با لینک', title: 'نام', write: 'پیام خود را بنویسید…', gifSend: 'ارسال GIF از گوشی', gifAdd: 'افزودن به کتابخانه', edit: 'ویرایش پروفایل', share: 'اشتراک‌گذاری', buy: 'خرید پریمیوم', buyHint: 'در ربات تلگرام دستور /request را بفرستید.', privacy: 'حساب کاربری و حریم خصوصی', blockedList: 'لیست مسدودشده‌ها', look: 'شخصی‌سازی و تم‌ها', fontSize: 'اندازه فونت پیام', corners: 'تیزی گوشه‌های پیام', media: 'رسانه', auto: 'دانلود خودکار رسانه‌ها', typing: 'در حال نوشتن…', online: 'آنلاین', stickerWord: 'استیکر', bio: 'بیو', photo: 'عکس پروفایل', nocalls: 'تماس صوتی و تصویری در این نسخه وجود ندارد.',
+    all: 'همه', group: 'گروه', channel: 'کانال', saved: 'ذخیره‌ها', new: 'ساخت گروه/کانال', join: 'پیوستن با لینک', title: 'نام', write: 'پیام خود را بنویسید…', gifSend: 'ارسال GIF از گوشی', gifAdd: 'افزودن به کتابخانه', edit: 'ویرایش پروفایل', share: 'اشتراک‌گذاری', buy: 'خرید پریمیوم', buyHint: 'در ربات تلگرام دستور /request را بفرستید.', privacy: 'حساب کاربری و حریم خصوصی', blockedList: 'لیست مسدودشده‌ها', look: 'شخصی‌سازی و تم‌ها', fontSize: 'اندازه فونت پیام', corners: 'تیزی گوشه‌های پیام', media: 'رسانه', auto: 'دانلود خودکار رسانه‌ها', typing: 'در حال نوشتن…', hidePhone: 'مخفی کردن شماره', hideSeen: 'مخفی کردن آخرین بازدید', lastSeen: 'آخرین بازدید', seenHidden: 'آخرین بازدید مخفی', phoneHidden: 'مخفی', online: 'آنلاین', stickerWord: 'استیکر', bio: 'بیو', photo: 'عکس پروفایل', nocalls: 'تماس صوتی و تصویری در این نسخه وجود ندارد.',
     reply: 'ریپلای', forward: 'فوروارد', copy: 'کپی', del: 'حذف', logout: 'خروج', theme: 'تم', rename: 'تغییر نام', admin: 'پنل مالک', verify: 'تیک آبی', ban: 'مسدود/رفع', block: 'مسدود کردن', unblock: 'رفع مسدودی',
     members: 'عضو', test: 'آزمایشی', invite: 'لینک دعوت', color: 'متن رنگی', ad: 'تبلیغ: با اکانت پرو، نوا چت را بدون تبلیغ تجربه کنید ✨', pick: 'یک گفتگو را انتخاب کنید', empty: 'هنوز چیزی نیست', send: 'ارسال' },
   en: { normal: 'Normal Login', guest: 'Guest Access', pro: 'Pro Login', owner: 'Owner Setup', phone: 'Phone number', code: '10-digit code', user: 'Username', pass: 'Password', enter: 'Sign in', back: 'Back',
     hint: 'Send /start to the Telegram bot and share your number. The owner can see numbers and login logs.', chats: 'Chats', contacts: 'Contacts', calls: 'Calls', settings: 'Settings',
-    all: 'All', group: 'Groups', channel: 'Channels', saved: 'Saved', new: 'New group/channel', join: 'Join by link', title: 'Name', write: 'Write a message…', gifSend: 'Send GIF from device', gifAdd: 'Add to library', edit: 'Edit profile', share: 'Share', buy: 'Buy premium', buyHint: 'Send /request to the Telegram bot.', privacy: 'Account & privacy', blockedList: 'Blocked users', look: 'Appearance', fontSize: 'Message font size', corners: 'Message corners', media: 'Media', auto: 'Auto-download media', typing: 'is typing…', online: 'online', stickerWord: 'Sticker', bio: 'Bio', photo: 'Profile photo', nocalls: 'Voice and video calls are not in this version.',
+    all: 'All', group: 'Groups', channel: 'Channels', saved: 'Saved', new: 'New group/channel', join: 'Join by link', title: 'Name', write: 'Write a message…', gifSend: 'Send GIF from device', gifAdd: 'Add to library', edit: 'Edit profile', share: 'Share', buy: 'Buy premium', buyHint: 'Send /request to the Telegram bot.', privacy: 'Account & privacy', blockedList: 'Blocked users', look: 'Appearance', fontSize: 'Message font size', corners: 'Message corners', media: 'Media', auto: 'Auto-download media', typing: 'is typing…', hidePhone: 'Hide my number', hideSeen: 'Hide last seen', lastSeen: 'Last seen', seenHidden: 'Last seen hidden', phoneHidden: 'Hidden', online: 'online', stickerWord: 'Sticker', bio: 'Bio', photo: 'Profile photo', nocalls: 'Voice and video calls are not in this version.',
     reply: 'Reply', forward: 'Forward', copy: 'Copy', del: 'Delete', logout: 'Log out', theme: 'Theme', rename: 'Rename', admin: 'Owner panel', verify: 'Blue tick', ban: 'Ban/unban', block: 'Block', unblock: 'Unblock',
     members: 'members', test: 'test', invite: 'Invite link', color: 'Color text', ad: 'Ad: go Pro for an ad-free Nova Chat ✨', pick: 'Choose a chat', empty: 'Nothing here yet', send: 'Send' }
 };
@@ -54,6 +54,15 @@ function prefs() {
 function setting(label, control) { return el('div', { class: 'setting' }, el('span', { dir: 'auto', class: 'grow' }, label), control); }
 function toggle(on, fn) { return el('button', { type: 'button', class: 'switch' + (on ? ' on' : ''), 'aria-pressed': String(on), onclick: fn }); }
 const card = (title, ...kids) => el('div', { class: 'card glass' }, el('h3', { dir: 'auto' }, title), ...kids);
+async function profile(id) {
+  const p = await api('/profile?id=' + id);
+  const seen = p.online ? t('online') : p.lastSeen ? t('lastSeen') + ' ' + new Date(p.lastSeen).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US', { dateStyle: 'short', timeStyle: 'short' }) : t('seenHidden');
+  sheet(el('div', { class: 'row' }, avatar(p.name, p.avatar, p.online, 'xl'), el('div', { class: 'grow' }, nameNode(p.name, p.verified, p.role),
+      el('div', { class: 'sub' }, p.username ? '@' + p.username : ''), el('div', { class: 'sub', dir: 'auto' }, seen))),
+    el('p', { dir: 'auto' }, t('bio') + ': ' + (p.bio || '—')),
+    el('p', { dir: 'auto' }, t('phone') + ': ', el('bdi', { dir: 'ltr' }, p.phone || t('phoneHidden'))));
+}
+const openProfile = id => e => { e.stopPropagation(); profile(id).catch(x => toast(x.message)); };
 function changeAvatar() {
   const input = el('input', { type: 'file', accept: 'image/*', onchange: () => {
     const reader = new FileReader();
@@ -161,6 +170,9 @@ async function refresh(changed) {
   if (current && changed === current) await loadMessages();
 }
 
+async function privacy(showPhone, hideSeen) {
+  try { await api('/privacy', { showPhone, hideSeen }); me = await api('/me'); await drawSide(); } catch (e) { toast(e.message); }
+}
 async function drawSide() {
   const side = $('#side');
   if (!side) return;
@@ -181,7 +193,7 @@ async function drawSide() {
   } else if (tab === 'contacts') {
     const people = await api('/contacts');
     for (const p of people) {
-      list.append(el('div', { class: 'row chat glass c' + (p.id % 4) }, avatar(p.name, p.avatar, p.online),
+      list.append(el('div', { class: 'row chat glass c' + (p.id % 4) }, el('div', { onclick: openProfile(p.id) }, avatar(p.name, p.avatar, p.online)),
         el('div', { class: 'grow', onclick: async () => { try { const { id } = await api('/private', { userId: p.id }); await refresh(); await openChat(id); } catch (e) { toast(e.message); } } }, nameNode(p.name, p.verified, p.role)),
         isPro() && p.role !== 'owner' ? btn(t(p.blocked ? 'unblock' : 'block'), async () => { await api('/block', { userId: p.id, on: !p.blocked }); await drawSide(); }) : null));
     }
@@ -196,7 +208,10 @@ async function drawSide() {
           el('div', { class: 'sub' }, me.username ? '@' + me.username : ''), el('div', { class: 'sub', dir: 'ltr' }, me.phone || ''), el('div', { class: 'sub', dir: 'auto' }, me.bio || ''))),
         el('div', { class: 'tabs' }, btn('✏️ ' + t('edit'), changeAvatar), btn('🔗 ' + t('share'), async () => { await navigator.clipboard.writeText(location.origin); toast('✓'); }),
           isPro() ? null : btn('⭐ ' + t('buy'), () => sheet(el('p', { dir: 'auto' }, t('buyHint')))))),
-      card(t('privacy'), setting('🚫 ' + t('blockedList'), el('span', { class: 'sub' }, String(me.blockedCount)))),
+      card(t('privacy'),
+        setting('📞 ' + t('hidePhone'), toggle(!me.showPhone, () => privacy(!me.showPhone, me.hideSeen))),
+        setting('👁 ' + t('hideSeen'), toggle(me.hideSeen, () => privacy(me.showPhone, !me.hideSeen))),
+        setting('🚫 ' + t('blockedList'), el('span', { class: 'sub' }, String(me.blockedCount)))),
       card(t('look'), el('div', { class: 'tabs' }, themes.map(x => btn(x, () => { theme = x; write('theme', x); setTheme(me.background || x); return drawSide(); }, theme === x ? 'on' : ''))),
         setting('Aa ' + t('fontSize'), slider('font', '15', 13, 22)), setting('▢ ' + t('corners'), slider('radius', '18', 4, 28)),
         isPro() ? setting('🌈 ' + t('color'), toggle(read('color', '') === '1', () => { write('color', read('color', '') === '1' ? '0' : '1'); return drawSide(); })) : null),
@@ -254,8 +269,8 @@ function drawMain() {
     try { await send({ kind: 'text', body, color }); } catch (x) { input.value = body; toast(x.message); }
   } }, isPro() ? btn(icon('smile'), stickers) : btn('🔒', () => toast('PRO')), btn(icon('clip'), () => picker.click()), picker, btn('GIF', gifs), input,
     btn(icon('mic'), record), el('button', { class: 'cyan send', 'aria-label': t('send') }, icon('send')));
-  main.replaceChildren(el('header', { class: 'bar glass', dir: 'ltr' }, btn(icon('back'), () => { current = null; drawMain(); }, 'back'), avatar(c.title, c.peer?.avatar, c.peer?.online),
-    el('div', { class: 'grow' }, nameNode(c.title, c.verified, c.peer?.role), el('div', { class: 'sub', id: 'status' }, sub)),
+  main.replaceChildren(el('header', { class: 'bar glass', dir: 'ltr' }, btn(icon('back'), () => { current = null; drawMain(); }, 'back'), el('div', { onclick: c.peer ? openProfile(c.peer.id) : null }, avatar(c.title, c.peer?.avatar, c.peer?.online)),
+    el('div', { class: 'grow', onclick: c.peer ? openProfile(c.peer.id) : null }, nameNode(c.title, c.verified, c.peer?.role), el('div', { class: 'sub', id: 'status' }, sub)),
     c.invite ? btn(icon('link'), () => sheet(el('input', { value: location.origin + '/#join=' + c.invite, readOnly: true, dir: 'ltr', onfocus: e => e.target.select() }))) : null),
     el('div', { class: 'list', id: 'messages' }), el('div', { id: 'replying', class: 'note' }), c.canPost ? form : el('div'));
 }
@@ -302,7 +317,7 @@ function messageNode(m) {
     mine ? null : nameNode(m.user.name, m.user.verified, m.user.role), m.forwarded ? el('div', { class: 'meta' }, '↪ ' + m.forwarded) : null,
     m.reply ? el('div', { class: 'quote', dir: 'auto' }, m.reply) : null, content,
     el('div', { class: 'meta' }, clock(m.at), mine ? el('span', { class: 'checks' + (m.seen ? ' seen' : '') }, m.seen ? ' ✓✓' : ' ✓') : null, ' ', m.reactions.map(r => `${r.emoji}${r.n} `)));
-  return el('div', { class: 'line' + (mine ? ' mine' : '') }, mine ? null : avatar(m.user.name, m.user.avatar, m.user.online, 'small'), bubble);
+  return el('div', { class: 'line' + (mine ? ' mine' : '') }, mine ? null : el('div', { onclick: openProfile(m.user.id) }, avatar(m.user.name, m.user.avatar, m.user.online, 'small')), bubble);
 }
 function menu(m) {
   sheet(el('div', { class: 'tabs' }, ['👍', '❤️', '🔥', '😂', '😮', '😢'].map(emoji => btn(emoji, async () => { await api('/react', { messageId: m.id, emoji }); closeSheet(); }))),

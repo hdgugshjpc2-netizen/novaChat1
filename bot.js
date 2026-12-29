@@ -30,7 +30,7 @@ function issueCode(key, telegramId) {
 const codeText = code => `کد ورود نوا چت: ${code}\nاعتبار: ۵ دقیقه\nاین کد را در اختیار هیچ‌کس قرار ندهید`;
 
 const HELP = `دستورهای مالک:
-/pro نام‌کاربری رمز ماه (۱، ۲، ۳ یا 0 برای دائمی)
+/pro نام‌کاربری رمز ماه (۱، ۲، ۳، ۱۲ یا 0 برای دائمی)
 /users
 /logs
 /tick آیدی  |  /untick آیدی
@@ -47,6 +47,19 @@ async function savePhoto(fileId) {
   const name = crypto.randomBytes(16).toString('hex') + '.jpg';
   fs.writeFileSync(path.join(C.UPLOAD_DIR, name), Buffer.from(await r.arrayBuffer()));
   return '/uploads/' + name;
+}
+
+const staff = () => [C.OWNER_TG, ...C.ADMIN_TG].filter(Boolean);
+const isAdmin = id => id !== C.OWNER_TG && C.ADMIN_TG.includes(id);
+
+async function adminCommand(chat, from, text) {
+  const [cmd, a, b, c] = text.trim().split(/\s+/);
+  const help = 'دستور فروشنده:\n/pro نام‌کاربری رمز ماه (۱، ۲، ۳، ۱۲ یا 0 برای دائمی)\nفقط اکانت جدید ساخته می‌شود.';
+  if (cmd !== '/pro') return send(chat, help);
+  if (/^(owner|u\d+)$/i.test(a || '') || D.get('SELECT 1 FROM users WHERE username=?', String(a || '').toLowerCase())) return send(chat, 'این نام کاربری قابل استفاده نیست؛ نام دیگری انتخاب کنید');
+  if (c === undefined || !D.createPro(a || '', b || '', Number(c))) return send(chat, help);
+  if (C.OWNER_TG) await send(C.OWNER_TG, `فروشنده ${from} اکانت پرو ساخت: ${a} (ماه: ${c})`).catch(e => console.error('bot:', e.message));
+  return send(chat, `اکانت پرو ${a} آماده شد`);
 }
 
 async function ownerCommand(chat, text, photo) {
@@ -101,7 +114,7 @@ async function handle(update) {
   const cb = update.callback_query;
   if (cb) {
     await api('answerCallbackQuery', { callback_query_id: cb.id });
-    if (String(cb.from.id) !== C.OWNER_TG) return;
+    if (!staff().includes(String(cb.from.id))) return;
     const [action, tg, months] = String(cb.data).split(':');
     const key = 'request:' + tg;
     if (!D.get('SELECT 1 FROM settings WHERE key=?', key)) return send(cb.from.id, 'این درخواست قبلا رسیدگی شده');
@@ -110,6 +123,7 @@ async function handle(update) {
     const username = 'u' + tg;
     const password = crypto.randomBytes(9).toString('base64url');
     if (!D.createPro(username, password, Number(months))) return send(cb.from.id, 'ساخت اکانت ممکن نشد');
+    if (isAdmin(String(cb.from.id)) && C.OWNER_TG) await send(C.OWNER_TG, `فروشنده ${cb.from.id} پرو کاربر ${tg} را تایید کرد (ماه: ${months})`).catch(e => console.error('bot:', e.message));
     await send(tg, `اکانت پرو شما\nنام کاربری: ${username}\nرمز: ${password}`);
     return send(cb.from.id, 'تایید شد');
   }
@@ -126,13 +140,16 @@ async function handle(update) {
   if (text === '/request') {
     if (!C.OWNER_TG) return;
     D.run('INSERT OR REPLACE INTO settings VALUES(?,?)', 'request:' + from, '1');
-    const buttons = [1, 2, 3, 0].map(n => ({ text: n ? `${n} ماه` : 'دائمی', callback_data: `ok:${from}:${n}` }));
-    await send(C.OWNER_TG, `درخواست پرو از ${m.from.first_name} (${from})`, { reply_markup: { inline_keyboard: [buttons, [{ text: 'رد', callback_data: `no:${from}:0` }]] } });
-    return send(m.chat.id, 'درخواست برای مالک فرستاده شد');
+    const buttons = [1, 2, 3, 12, 0].map(n => ({ text: n ? `${n} ماه` : 'دائمی', callback_data: `ok:${from}:${n}` }));
+    for (const id of staff()) {
+      await send(id, `درخواست پرو از ${m.from.first_name} (${from})`, { reply_markup: { inline_keyboard: [buttons, [{ text: 'رد', callback_data: `no:${from}:0` }]] } }).catch(e => console.error('bot:', e.message));
+    }
+    return send(m.chat.id, 'درخواست شما فرستاده شد');
   }
   if (from === C.OWNER_TG && text.startsWith('/') && text !== '/start') {
     return ownerCommand(m.chat.id, text, m.photo && m.photo[m.photo.length - 1].file_id);
   }
+  if (isAdmin(from) && text.startsWith('/') && text !== '/start') return adminCommand(m.chat.id, from, text);
   if (from === C.OWNER_TG && !D.get("SELECT 1 FROM users WHERE role='owner'")) {
     return send(m.chat.id, codeText(issueCode('owner', from)) + '\n(کد یک‌بار مصرف راه‌اندازی مالک)');
   }

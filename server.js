@@ -39,8 +39,8 @@ function login(req, res, u) {
   res.setHeader('set-cookie', `sid=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${Math.ceil(ms / 1000)}${secure}`);
   return { ok: true };
 }
-const publicUser = u => ({ id: u.id, name: u.name, role: D.role(u), verified: !!u.verified, online: streams.has(u.id), avatar: u.avatar });
-const meView = u => ({ ...publicUser(u), background: u.background, expires: u.expires, phone: u.phone, username: u.username, bio: u.bio, blockedCount: D.get('SELECT COUNT(*) n FROM blocks WHERE user_id=?', u.id).n });
+const publicUser = u => ({ id: u.id, name: u.name, role: D.role(u), verified: !!u.verified, online: !u.hide_seen && streams.has(u.id), avatar: u.avatar });
+const meView = u => ({ ...publicUser(u), background: u.background, expires: u.expires, phone: u.phone, username: u.username, bio: u.bio, showPhone: !!u.show_phone, hideSeen: !!u.hide_seen, blockedCount: D.get('SELECT COUNT(*) n FROM blocks WHERE user_id=?', u.id).n });
 
 function push(userIds, data) {
   for (const id of userIds) for (const res of streams.get(id) || []) res.write(`data: ${JSON.stringify(data)}\n\n`);
@@ -53,8 +53,20 @@ function chatFor(u, id) {
   return c || fail(404, 'چت پیدا نشد');
 }
 const peerOf = (u, c) => D.get('SELECT u.* FROM users u JOIN members m ON m.user_id=u.id WHERE m.chat_id=? AND u.id<>?', c.id, u.id);
-const blocked = (a, b) => !!D.get('SELECT 1 FROM blocks WHERE (user_id=? AND target_id=?) OR (user_id=? AND target_id=?)', a, b, b, a);
 
+const cannotWrite = (u, p) => !!D.get('SELECT 1 FROM blocks WHERE user_id=? AND target_id=?', p.id, u.id)
+  || (u.role !== 'owner' && !!D.get('SELECT 1 FROM blocks WHERE user_id=? AND target_id=?', u.id, p.id));
+
+function profileView(u, id) {
+  const o = D.get('SELECT * FROM users WHERE id=? AND banned=0', Number(id)) || fail(404, 'کاربر نیست');
+  const shared = o.id === u.id || D.get('SELECT 1 FROM members a JOIN members b ON a.chat_id=b.chat_id WHERE a.user_id=? AND b.user_id=?', u.id, o.id);
+  const listed = o.role !== 'guest' && (o.role !== 'owner' || D.isPro(u));
+  if (!shared && !listed && u.role !== 'owner') fail(404, 'کاربر نیست');
+  const theyBlocked = !!D.get('SELECT 1 FROM blocks WHERE user_id=? AND target_id=?', o.id, u.id);
+  const seePhone = o.id === u.id || u.role === 'owner' || (o.show_phone && u.role !== 'guest' && !theyBlocked);
+  const hidden = o.hide_seen || theyBlocked;
+  return { ...publicUser(o), online: !hidden && streams.has(o.id), lastSeen: hidden ? null : o.last_seen, username: o.username, bio: o.bio, phone: seePhone ? o.phone : null };
+}
 function ownerGate(u, other, chatId) {
   if (other.role !== 'owner' || D.isPro(u)) return;
   if (!chatId || !D.get('SELECT 1 FROM messages WHERE chat_id=? AND user_id=?', chatId, other.id)) fail(403, 'شروع چت با مالک ممکن نیست');
@@ -64,7 +76,7 @@ function assertCanPost(u, c) {
   if (c.type !== 'private') return;
   const p = peerOf(u, c);
   if (!p) fail(404, 'طرف گفتگو نیست');
-  if (blocked(u.id, p.id)) fail(403, 'این گفتگو مسدود است');
+  if (cannotWrite(u, p)) fail(403, 'این گفتگو مسدود است');
   ownerGate(u, p, c.id);
 }
 function canDelete(u, c, m) {
@@ -195,6 +207,11 @@ function api(req, res, url, b) {
     D.run('UPDATE users SET name=? WHERE id=?', name, u.id);
     return { ok: true };
   }
+  if (route === 'GET /profile') return profileView(u, url.searchParams.get('id'));
+  if (route === 'POST /privacy') {
+    D.run('UPDATE users SET show_phone=?, hide_seen=? WHERE id=?', b.showPhone === true ? 1 : 0, b.hideSeen === true ? 1 : 0, u.id);
+    return { ok: true };
+  }
   if (route === 'GET /chats') {
     return D.all('SELECT c.* FROM chats c JOIN members m ON m.chat_id=c.id WHERE m.user_id=?', u.id)
       .map(c => chatView(u, c)).sort((x, y) => (y.last?.at || 0) - (x.last?.at || 0));
@@ -211,7 +228,7 @@ function api(req, res, url, b) {
     const pair = [u.id, other.id].sort((x, y) => x - y).join(':');
     let c = D.get('SELECT * FROM chats WHERE pair=?', pair);
     ownerGate(u, other, c?.id);
-    if (blocked(u.id, other.id)) fail(403, 'این گفتگو مسدود است');
+    if (cannotWrite(u, other)) fail(403, 'این گفتگو مسدود است');
     if (!c) {
       const id = Number(D.run("INSERT INTO chats(type,creator,pair) VALUES('private',?,?)", u.id, pair).lastInsertRowid);
       D.run('INSERT INTO members VALUES(?,?)', id, u.id);
@@ -381,6 +398,7 @@ const server = http.createServer(async (req, res) => {
       res.write(': ok\n\n');
       if (!streams.has(u.id)) streams.set(u.id, new Set());
       streams.get(u.id).add(res);
+      D.run('UPDATE users SET last_seen=? WHERE id=?', Date.now(), u.id);
       const beat = setInterval(() => {
         if (!userOf(req)) return res.end('data: {"logout":true}\n\n');
         res.write(': beat\n\n');
@@ -389,6 +407,7 @@ const server = http.createServer(async (req, res) => {
       res.on('close', () => {
         clearInterval(beat); clearTimeout(expiry);
         streams.get(u.id)?.delete(res);
+        D.run('UPDATE users SET last_seen=? WHERE id=?', Date.now(), u.id);
         if (!streams.get(u.id)?.size) streams.delete(u.id);
       });
       return;

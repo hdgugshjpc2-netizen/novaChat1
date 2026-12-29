@@ -13,6 +13,7 @@ module.exports = {
   BOT_TOKEN: env.TELEGRAM_BOT_TOKEN || '',
   TELEGRAM_API: env.TELEGRAM_API || 'https://api.telegram.org',
   OWNER_TG: String(env.OWNER_TELEGRAM_ID || ''),
+  ADMIN_TG: String(env.ADMIN_TELEGRAM_IDS || '').split(/[,،\s]+/).filter(Boolean),
   SECRET: env.JWT_SECRET || crypto.randomBytes(32).toString('hex'),
   DB_PATH: DB,
   UPLOAD_DIR: path.join(path.dirname(DB), 'uploads'),

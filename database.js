@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
 `);
 
 db.exec('CREATE TABLE IF NOT EXISTS reads(chat_id INTEGER, user_id INTEGER, last_id INTEGER, PRIMARY KEY(chat_id,user_id))');
-for (const col of ['avatar TEXT', 'bio TEXT']) {
+for (const col of ['avatar TEXT', 'bio TEXT', 'show_phone INTEGER DEFAULT 0', 'hide_seen INTEGER DEFAULT 0', 'last_seen INTEGER']) {
   try { db.exec('ALTER TABLE users ADD COLUMN ' + col); } catch (e) { if (!/duplicate column/.test(e.message)) throw e; }
 }
 
@@ -60,7 +60,7 @@ function createUser(f) {
   return get('SELECT * FROM users WHERE id=?', id);
 }
 function createPro(username, password, months) {
-  if (!/^[a-zA-Z0-9_]{3,24}$/.test(username) || String(password).length < 8 || ![0, 1, 2, 3].includes(months)) return null;
+  if (!/^[a-zA-Z0-9_]{3,24}$/.test(username) || String(password).length < 8 || ![0, 1, 2, 3, 12].includes(months)) return null;
   const until = months ? Date.now() + months * 30 * 86400000 : null;
   const old = get('SELECT * FROM users WHERE username=?', username.toLowerCase());
   if (old) {
