@@ -169,6 +169,27 @@ const client = () => {
     const shown = await pro('/api/profile?id=' + userId);
     assert.deepEqual([shown.phone, shown.lastSeen, shown.online, shown.bio], ['09121234567', null, false, 'hi']);
 
+    const room = (await owner('/api/chats', { type: 'group', title: 'G' })).id;
+    const link = (await owner('/api/chats')).find(c => c.id === room).invite;
+    await user('/api/join', { invite: link });
+    await pro('/api/join', { invite: link });
+    assert.equal((await user('/api/members?chat=' + room)).members.length, 3);
+    await user('/api/members?chat=' + channel, null, 403);
+    await user('/api/admins', { chatId: room, userId, on: true }, 403);
+    const jpg = 'data:image/jpeg;base64,/9j/4AAQ';
+    await user('/api/chat-photo', { chatId: room, data: jpg }, 403);
+    await user('/api/chat-photo', { chatId: pp, data: jpg }, 403);
+    await owner('/api/admins', { chatId: room, userId, on: true });
+    await user('/api/chat-photo', { chatId: room, data: jpg });
+    await user((await user('/api/chats')).find(c => c.id === room).avatar);
+    await owner('/api/admins', { chatId: channel, userId, on: true });
+    await user('/api/send', { chatId: channel, body: 'admin post' });
+    await owner('/api/admins', { chatId: channel, userId, on: false });
+    await user('/api/send', { chatId: channel, body: 'x' }, 403);
+    await user('/api/voice/join', { chatId: room }, 409);
+    await user('/api/voice/join', { chatId: channel }, 400);
+    await user('/api/voice/signal', { chatId: room, from: 'a', to: 'b', data: {} }, 404);
+
     await guest('/api/auth/guest', {});
     await guest('/api/me');
     assert.equal((await guest('/api/profile?id=' + userId)).phone, null);

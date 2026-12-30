@@ -4,12 +4,12 @@ const ART_STICKERS = ["👑 سلطان","⚡ طوفانی","🔥 بمب انرژ
 const L = {
   fa: { normal: 'ورود عادی', guest: 'ورود مهمان', pro: 'ورود پرو', owner: 'راه‌اندازی مالک', phone: 'شماره موبایل', code: 'کد ۱۰ رقمی', user: 'نام کاربری', pass: 'رمز عبور', enter: 'ورود', back: 'بازگشت',
     hint: 'در ربات تلگرام /start بزنید و شماره خود را بفرستید. شماره و گزارش ورود برای مالک قابل مشاهده است.', chats: 'چت‌ها', contacts: 'مخاطبین', calls: 'تماس‌ها', settings: 'تنظیمات',
-    all: 'همه', group: 'گروه', channel: 'کانال', saved: 'ذخیره‌ها', new: 'ساخت گروه/کانال', join: 'پیوستن با لینک', title: 'نام', write: 'پیام خود را بنویسید…', gifSend: 'ارسال GIF از گوشی', gifAdd: 'افزودن به کتابخانه', edit: 'ویرایش پروفایل', share: 'اشتراک‌گذاری', buy: 'خرید پریمیوم', buyHint: 'در ربات تلگرام دستور /request را بفرستید.', privacy: 'حساب کاربری و حریم خصوصی', blockedList: 'لیست مسدودشده‌ها', look: 'شخصی‌سازی و تم‌ها', fontSize: 'اندازه فونت پیام', corners: 'تیزی گوشه‌های پیام', media: 'رسانه', auto: 'دانلود خودکار رسانه‌ها', typing: 'در حال نوشتن…', hidePhone: 'مخفی کردن شماره', hideSeen: 'مخفی کردن آخرین بازدید', lastSeen: 'آخرین بازدید', seenHidden: 'آخرین بازدید مخفی', phoneHidden: 'مخفی', online: 'آنلاین', stickerWord: 'استیکر', bio: 'بیو', photo: 'عکس پروفایل', nocalls: 'تماس صوتی و تصویری در این نسخه وجود ندارد.',
+    all: 'همه', group: 'گروه', channel: 'کانال', saved: 'ذخیره‌ها', new: 'ساخت گروه/کانال', join: 'پیوستن با لینک', title: 'نام', write: 'پیام خود را بنویسید…', gifSend: 'ارسال GIF از گوشی', gifAdd: 'افزودن به کتابخانه', edit: 'ویرایش پروفایل', share: 'اشتراک‌گذاری', buy: 'خرید پریمیوم', buyHint: 'در ربات تلگرام دستور /request را بفرستید.', privacy: 'حساب کاربری و حریم خصوصی', blockedList: 'لیست مسدودشده‌ها', look: 'شخصی‌سازی و تم‌ها', fontSize: 'اندازه فونت پیام', corners: 'تیزی گوشه‌های پیام', media: 'رسانه', auto: 'دانلود خودکار رسانه‌ها', typing: 'در حال نوشتن…', chatPhoto: 'تغییر عکس', creator: 'سازنده', adminWord: 'ادمین', promote: 'ادمین کن', demote: 'برداشتن ادمین', voice: 'گفتگوی صوتی', leave: 'خروج', tapAudio: 'برای پخش صدا صفحه را لمس کنید', voiceFail: 'اتصال صوتی برقرار نشد', hidePhone: 'مخفی کردن شماره', hideSeen: 'مخفی کردن آخرین بازدید', lastSeen: 'آخرین بازدید', seenHidden: 'آخرین بازدید مخفی', phoneHidden: 'مخفی', online: 'آنلاین', stickerWord: 'استیکر', bio: 'بیو', photo: 'عکس پروفایل', nocalls: 'تماس صوتی و تصویری در این نسخه وجود ندارد.',
     reply: 'ریپلای', forward: 'فوروارد', copy: 'کپی', del: 'حذف', logout: 'خروج', theme: 'تم', rename: 'تغییر نام', admin: 'پنل مالک', verify: 'تیک آبی', ban: 'مسدود/رفع', block: 'مسدود کردن', unblock: 'رفع مسدودی',
     members: 'عضو', test: 'آزمایشی', invite: 'لینک دعوت', color: 'متن رنگی', ad: 'تبلیغ: با اکانت پرو، نوا چت را بدون تبلیغ تجربه کنید ✨', pick: 'یک گفتگو را انتخاب کنید', empty: 'هنوز چیزی نیست', send: 'ارسال' },
   en: { normal: 'Normal Login', guest: 'Guest Access', pro: 'Pro Login', owner: 'Owner Setup', phone: 'Phone number', code: '10-digit code', user: 'Username', pass: 'Password', enter: 'Sign in', back: 'Back',
     hint: 'Send /start to the Telegram bot and share your number. The owner can see numbers and login logs.', chats: 'Chats', contacts: 'Contacts', calls: 'Calls', settings: 'Settings',
-    all: 'All', group: 'Groups', channel: 'Channels', saved: 'Saved', new: 'New group/channel', join: 'Join by link', title: 'Name', write: 'Write a message…', gifSend: 'Send GIF from device', gifAdd: 'Add to library', edit: 'Edit profile', share: 'Share', buy: 'Buy premium', buyHint: 'Send /request to the Telegram bot.', privacy: 'Account & privacy', blockedList: 'Blocked users', look: 'Appearance', fontSize: 'Message font size', corners: 'Message corners', media: 'Media', auto: 'Auto-download media', typing: 'is typing…', hidePhone: 'Hide my number', hideSeen: 'Hide last seen', lastSeen: 'Last seen', seenHidden: 'Last seen hidden', phoneHidden: 'Hidden', online: 'online', stickerWord: 'Sticker', bio: 'Bio', photo: 'Profile photo', nocalls: 'Voice and video calls are not in this version.',
+    all: 'All', group: 'Groups', channel: 'Channels', saved: 'Saved', new: 'New group/channel', join: 'Join by link', title: 'Name', write: 'Write a message…', gifSend: 'Send GIF from device', gifAdd: 'Add to library', edit: 'Edit profile', share: 'Share', buy: 'Buy premium', buyHint: 'Send /request to the Telegram bot.', privacy: 'Account & privacy', blockedList: 'Blocked users', look: 'Appearance', fontSize: 'Message font size', corners: 'Message corners', media: 'Media', auto: 'Auto-download media', typing: 'is typing…', chatPhoto: 'Change photo', creator: 'Creator', adminWord: 'Admin', promote: 'Make admin', demote: 'Remove admin', voice: 'Voice chat', leave: 'Leave', tapAudio: 'Tap the screen to play audio', voiceFail: 'Voice connection failed', hidePhone: 'Hide my number', hideSeen: 'Hide last seen', lastSeen: 'Last seen', seenHidden: 'Last seen hidden', phoneHidden: 'Hidden', online: 'online', stickerWord: 'Sticker', bio: 'Bio', photo: 'Profile photo', nocalls: 'Voice and video calls are not in this version.',
     reply: 'Reply', forward: 'Forward', copy: 'Copy', del: 'Delete', logout: 'Log out', theme: 'Theme', rename: 'Rename', admin: 'Owner panel', verify: 'Blue tick', ban: 'Ban/unban', block: 'Block', unblock: 'Unblock',
     members: 'members', test: 'test', invite: 'Invite link', color: 'Color text', ad: 'Ad: go Pro for an ad-free Nova Chat ✨', pick: 'Choose a chat', empty: 'Nothing here yet', send: 'Send' }
 };
@@ -63,7 +63,7 @@ async function profile(id) {
     el('p', { dir: 'auto' }, t('phone') + ': ', el('bdi', { dir: 'ltr' }, p.phone || t('phoneHidden'))));
 }
 const openProfile = id => e => { e.stopPropagation(); profile(id).catch(x => toast(x.message)); };
-function changeAvatar() {
+function photoInput(upload) {
   const input = el('input', { type: 'file', accept: 'image/*', onchange: () => {
     const reader = new FileReader();
     reader.onload = () => {
@@ -71,13 +71,118 @@ function changeAvatar() {
       img.onload = async () => {
         const c = el('canvas', { width: 256, height: 256 }), s = Math.min(img.width, img.height);
         c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 256, 256);
-        try { await api('/avatar', { data: c.toDataURL('image/jpeg', 0.85) }); me = await api('/me'); closeSheet(); await drawSide(); } catch (e) { toast(e.message); }
+        try { await upload(c.toDataURL('image/jpeg', 0.85)); } catch (e) { toast(e.message); }
       };
       img.onerror = () => toast('image?');
       img.src = reader.result;
     };
     if (input.files[0]) reader.readAsDataURL(input.files[0]);
   } });
+  return input;
+}
+async function chatInfo(id) {
+  const c = chats.find(x => x.id === id);
+  if (!c) return;
+  const data = c.type === 'group' || c.manage ? await api('/members?chat=' + id) : null;
+  const input = photoInput(async photo => { await api('/chat-photo', { chatId: id, data: photo }); await refresh(); drawMain(); await loadMessages(); await chatInfo(id); });
+  sheet(el('div', { class: 'row' }, avatar(c.title, c.avatar, false, 'xl'), el('div', { class: 'grow' }, nameNode(c.title, c.verified), el('div', { class: 'sub' }, `${c.members} ${t('members')}`))),
+    c.manage ? el('p', {}, t('chatPhoto')) : null, c.manage ? input : null,
+    data ? data.members.map(m => el('div', { class: 'row glass', onclick: openProfile(m.id) }, avatar(m.name, m.avatar, m.online, 'small'),
+      el('div', { class: 'grow' }, nameNode(m.name, m.verified, m.role), el('div', { class: 'sub' }, m.creator ? t('creator') : m.admin ? t('adminWord') : '')),
+      data.canPromote && !m.creator && m.role !== 'guest' ? el('button', { type: 'button', onclick: async e => {
+        e.stopPropagation();
+        try { await api('/admins', { chatId: id, userId: m.id, on: !m.admin }); await chatInfo(id); } catch (x) { toast(x.message); }
+      } }, t(m.admin ? 'demote' : 'promote')) : null)) : null);
+}
+
+let call = null, joining = false;
+async function joinVoice(chatId, title) {
+  if (call?.chatId === chatId || joining) return;
+  joining = true;
+  try {
+    await endCall();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const mine = call = { chatId, stream, peers: new Map(), peer: null, ice: [], early: [], queue: Promise.resolve() };
+    try {
+      const r = await api('/voice/join', { chatId });
+      if (call !== mine) return;
+      Object.assign(mine, { peer: r.peer, ice: r.ice });
+      drawCall(title);
+      for (const id of r.peers) {
+        const p = peerFor(id);
+        await p.pc.setLocalDescription(await p.pc.createOffer());
+        signal(id, { sdp: p.pc.localDescription });
+      }
+      for (const d of mine.early.splice(0)) voiceEvent(d);
+    } catch (e) { await endCall(); throw e; }
+  } finally { joining = false; }
+}
+function peerFor(id) {
+  let p = call.peers.get(id);
+  if (p) return p;
+  const pc = new RTCPeerConnection({ iceServers: call.ice });
+  const audio = el('audio', { autoplay: true });
+  p = { pc, audio, pending: [] };
+  call.peers.set(id, p);
+  document.body.append(audio);
+  for (const track of call.stream.getTracks()) pc.addTrack(track, call.stream);
+  pc.ontrack = e => { audio.srcObject = e.streams[0]; audio.play().catch(() => toast(t('tapAudio'))); };
+  pc.onicecandidate = e => { if (e.candidate) signal(id, { candidate: e.candidate }); };
+  pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') toast(t('voiceFail')); };
+  return p;
+}
+function signal(to, data) {
+  const mine = call;
+  if (!mine) return;
+  mine.queue = mine.queue.then(() => call === mine && api('/voice/signal', { chatId: mine.chatId, from: mine.peer, to, data })).catch(e => console.warn(e.message));
+}
+let incoming = Promise.resolve();
+function voiceEvent(d) {
+  incoming = incoming.then(async () => {
+    if (!call || d.voice !== call.chatId) return;
+    if (d.left) return dropPeer(d.left);
+    if (!call.peer) return call.early.push(d);
+    if (d.to !== call.peer) return;
+    const p = peerFor(d.from);
+    if (d.data.candidate) {
+      if (p.pc.remoteDescription) await p.pc.addIceCandidate(d.data.candidate);
+      else p.pending.push(d.data.candidate);
+      return;
+    }
+    await p.pc.setRemoteDescription(d.data.sdp);
+    for (const c of p.pending.splice(0)) await p.pc.addIceCandidate(c);
+    if (d.data.sdp.type === 'offer') {
+      await p.pc.setLocalDescription(await p.pc.createAnswer());
+      signal(d.from, { sdp: p.pc.localDescription });
+    }
+  }).catch(e => console.warn(e.message));
+}
+function dropPeer(id) {
+  const p = call?.peers.get(id);
+  if (!p) return;
+  p.pc.close(); p.audio.remove(); call.peers.delete(id);
+}
+async function endCall() {
+  const old = call;
+  if (!old) return;
+  for (const id of [...old.peers.keys()]) dropPeer(id);
+  call = null;
+  old.stream.getTracks().forEach(x => x.stop());
+  $('#call')?.remove();
+  if (old.peer && me) await api('/voice/leave', { chatId: old.chatId, peer: old.peer }).catch(() => {});
+}
+function drawCall(title) {
+  $('#call')?.remove();
+  const mic = btn('🎤', () => {
+    const track = call.stream.getAudioTracks()[0];
+    track.enabled = !track.enabled;
+    mic.textContent = track.enabled ? '🎤' : '🔇';
+  });
+  document.body.append(el('div', { id: 'call', class: 'glass' }, el('span', { class: 'grow', dir: 'auto' }, '🎙 ' + title), mic, btn(t('leave'), endCall, 'purple')));
+}
+
+function changeAvatar() {
+  const input = photoInput(async data => { await api('/avatar', { data }); me = await api('/me'); closeSheet(); await drawSide(); });
   const bio = el('input', { value: me.bio || '', placeholder: t('bio'), maxLength: 100, dir: 'auto' });
   const name = el('input', { value: me.name, placeholder: t('title'), maxLength: 30, dir: 'auto' });
   sheet(el('p', {}, t('photo')), input, name, bio, btn(t('send'), async () => { await api('/name', { name: name.value }); await api('/bio', { bio: bio.value }); me = await api('/me'); closeSheet(); await drawSide(); }, 'cyan'));
@@ -130,6 +235,7 @@ async function loginScreen(mode) {
 }
 
 function signedOut() {
+  endCall().catch(() => {});
   me = null; current = null; version++;
   events?.close(); clearTimeout(expiryTimer);
   if (recorder) { recorder.onstop = null; recorder.stream.getTracks().forEach(x => x.stop()); recorder = null; }
@@ -146,6 +252,7 @@ async function boot() {
   events.onmessage = async e => {
     const d = JSON.parse(e.data);
     if (d.logout) return signedOut();
+    if (d.voice) return voiceEvent(d);
     if (d.typing) {
       const s = $('#status');
       if (s && d.typing === current) {
@@ -158,6 +265,7 @@ async function boot() {
     await refresh(d.chat).catch(x => toast(x.message));
   };
   events.onopen = () => refresh(current).catch(x => toast(x.message));
+  events.onerror = () => { endCall().catch(() => {}); };
   clearTimeout(expiryTimer);
   if (me.role === 'guest') expiryTimer = setTimeout(signedOut, Math.max(0, me.expires - Date.now()));
   drawMain(); await refresh();
@@ -167,6 +275,8 @@ async function refresh(changed) {
   chats = await api('/chats');
   if (tab === 'chats') await drawSide();
   if (current && !chats.some(c => c.id === current)) current = null;
+  const v = $('#voice'), now = chats.find(c => c.id === current);
+  if (v && now) v.textContent = '🎙' + (now.voice || '');
   if (current && changed === current) await loadMessages();
 }
 
@@ -184,7 +294,7 @@ async function drawSide() {
     if (!isPro()) extra.push(el('div', { class: 'ad' }, t('ad')));
     for (const c of chats.filter(c => filter === 'all' || c.type === filter)) {
       const preview = c.last ? (c.last.kind === 'text' ? c.last.text : c.last.kind === 'sticker' ? '✨ ' + t('stickerWord') : '📎 ' + t('media')) : '';
-      list.append(el('div', { class: 'row chat glass c' + (c.id % 4), onclick: () => openChat(c.id).catch(e => toast(e.message)) }, avatar(c.title, c.peer?.avatar, c.peer?.online),
+      list.append(el('div', { class: 'row chat glass c' + (c.id % 4), onclick: () => openChat(c.id).catch(e => toast(e.message)) }, avatar(c.title, c.avatar, c.peer?.online),
         el('div', { class: 'grow' }, nameNode(c.title, c.verified, c.peer?.role), el('div', { class: 'sub', dir: 'auto' }, preview)),
         el('div', { class: 'side-meta' }, el('span', {}, c.last ? clock(c.last.at) : ''), c.unread ? el('b', { class: 'count' }, c.unread) : null)));
     }
@@ -217,7 +327,7 @@ async function drawSide() {
         isPro() ? setting('🌈 ' + t('color'), toggle(read('color', '') === '1', () => { write('color', read('color', '') === '1' ? '0' : '1'); return drawSide(); })) : null),
       card(t('media'), setting('⬇️ ' + t('auto'), toggle(read('auto', '1') === '1', () => { write('auto', read('auto', '1') === '1' ? '0' : '1'); drawMain(); if (current) loadMessages().catch(e => toast(e.message)); return drawSide(); }))));
     if (me.role === 'owner') list.append(el('div', { class: 'card glass gold-card' }, el('h3', {}, t('admin')), btn('☆ ' + t('admin'), adminPanel, 'gold')));
-    list.append(btn(t('logout'), async () => { await api('/logout', {}); signedOut(); }, 'purple'));
+    list.append(btn(t('logout'), async () => { await endCall(); await api('/logout', {}); signedOut(); }, 'purple'));
   }
   if (mine !== version) return;
   const scroll = side.querySelector('.list')?.scrollTop || 0;
@@ -246,6 +356,7 @@ async function adminPanel() {
       btn(t('ban'), async () => { await api('/admin', { userId: u.id, action: 'ban' }); await adminPanel(); })])));
 }
 
+const openInfo = c => c.type === 'group' || c.type === 'channel' ? () => chatInfo(c.id).catch(e => toast(e.message)) : null;
 async function openChat(id) {
   current = id; replyTo = null; color = isPro() && read('color', '') === '1';
   $('#app').classList.add('open');
@@ -269,8 +380,9 @@ function drawMain() {
     try { await send({ kind: 'text', body, color }); } catch (x) { input.value = body; toast(x.message); }
   } }, isPro() ? btn(icon('smile'), stickers) : btn('🔒', () => toast('PRO')), btn(icon('clip'), () => picker.click()), picker, btn('GIF', gifs), input,
     btn(icon('mic'), record), el('button', { class: 'cyan send', 'aria-label': t('send') }, icon('send')));
-  main.replaceChildren(el('header', { class: 'bar glass', dir: 'ltr' }, btn(icon('back'), () => { current = null; drawMain(); }, 'back'), el('div', { onclick: c.peer ? openProfile(c.peer.id) : null }, avatar(c.title, c.peer?.avatar, c.peer?.online)),
-    el('div', { class: 'grow', onclick: c.peer ? openProfile(c.peer.id) : null }, nameNode(c.title, c.verified, c.peer?.role), el('div', { class: 'sub', id: 'status' }, sub)),
+  main.replaceChildren(el('header', { class: 'bar glass', dir: 'ltr' }, btn(icon('back'), () => { current = null; drawMain(); }, 'back'), el('div', { onclick: c.peer ? openProfile(c.peer.id) : openInfo(c) }, avatar(c.title, c.avatar, c.peer?.online)),
+    el('div', { class: 'grow', onclick: c.peer ? openProfile(c.peer.id) : openInfo(c) }, nameNode(c.title, c.verified, c.peer?.role), el('div', { class: 'sub', id: 'status' }, sub)),
+    c.type === 'group' ? el('button', { type: 'button', id: 'voice', title: t('voice'), onclick: () => joinVoice(c.id, c.title).catch(e => toast(e.message)) }, '🎙' + (c.voice || '')) : null,
     c.invite ? btn(icon('link'), () => sheet(el('input', { value: location.origin + '/#join=' + c.invite, readOnly: true, dir: 'ltr', onfocus: e => e.target.select() }))) : null),
     el('div', { class: 'list', id: 'messages' }), el('div', { id: 'replying', class: 'note' }), c.canPost ? form : el('div'));
 }
@@ -428,6 +540,7 @@ function frame(now) {
 addEventListener('resize', resize); resize();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame);
 
+addEventListener('click', () => { for (const p of call?.peers.values() || []) p.audio.play().catch(() => {}); });
 prefs();
 (async () => {
   try {

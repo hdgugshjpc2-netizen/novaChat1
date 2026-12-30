@@ -18,6 +18,7 @@
 | TELEGRAM_BOT_TOKEN | توکن ربات |
 | OWNER_TELEGRAM_ID | آیدی عددی مالک |
 | ADMIN_TELEGRAM_IDS | آیدی عددی فروشنده‌ها، با ویرگول (اختیاری) |
+| TURN_URL / TURN_USER / TURN_PASS | سرور TURN برای گفتگوی صوتی روی شبکه‌هایی که اتصال مستقیم ندارند (اختیاری) |
 | JWT_SECRET | یک رشته تصادفی بلند |
 | DATABASE_URL | /data/nova.db |
 

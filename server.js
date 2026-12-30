@@ -9,6 +9,7 @@ const bot = require('./bot');
 
 const streams = new Map();
 const hits = new Map();
+const rooms = new Map();
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 const fail = (s, m) => { throw new HttpError(s, m); };
 
@@ -67,12 +68,28 @@ function profileView(u, id) {
   const hidden = o.hide_seen || theyBlocked;
   return { ...publicUser(o), online: !hidden && streams.has(o.id), lastSeen: hidden ? null : o.last_seen, username: o.username, bio: o.bio, phone: seePhone ? o.phone : null };
 }
+const isGroup = c => c.type === 'group' || c.type === 'channel';
+const isChatAdmin = (userId, chatId) => !!D.get('SELECT 1 FROM admins WHERE chat_id=? AND user_id=?', chatId, userId);
+const canManage = (u, c) => isGroup(c) && (c.creator === u.id || u.role === 'owner' || isChatAdmin(u.id, c.id));
+
+function leaveVoice(userId, chatId) {
+  for (const [id, room] of rooms) {
+    if (chatId && id !== chatId) continue;
+    for (const [peer, uid] of room) {
+      if (uid !== userId) continue;
+      room.delete(peer);
+      push(memberIds(id), { voice: id, left: peer });
+      notify(id);
+    }
+    if (!room.size) rooms.delete(id);
+  }
+}
 function ownerGate(u, other, chatId) {
   if (other.role !== 'owner' || D.isPro(u)) return;
   if (!chatId || !D.get('SELECT 1 FROM messages WHERE chat_id=? AND user_id=?', chatId, other.id)) fail(403, 'شروع چت با مالک ممکن نیست');
 }
 function assertCanPost(u, c) {
-  if (c.type === 'channel' && c.creator !== u.id && u.role !== 'owner') fail(403, 'فقط مدیر کانال پیام می‌فرستد');
+  if (c.type === 'channel' && !canManage(u, c)) fail(403, 'فقط مدیر کانال پیام می‌فرستد');
   if (c.type !== 'private') return;
   const p = peerOf(u, c);
   if (!p) fail(404, 'طرف گفتگو نیست');
@@ -82,7 +99,7 @@ function assertCanPost(u, c) {
 function canDelete(u, c, m) {
   if (m.user_id === u.id || u.role === 'owner') return true;
   const author = D.get('SELECT * FROM users WHERE id=?', m.user_id);
-  return c.type !== 'private' && c.creator === u.id && !D.isPro(author);
+  return isGroup(c) && (c.creator === u.id || isChatAdmin(u.id, c.id)) && m.user_id !== c.creator && !D.isPro(author);
 }
 
 function chatView(u, c) {
@@ -93,7 +110,8 @@ function chatView(u, c) {
     unread, id: c.id, type: c.type, title: peer ? peer.name : c.title, verified: peer ? !!peer.verified : !!c.verified,
     members: memberIds(c.id).length, testMembers: c.test_members, invite: c.type === 'group' || c.type === 'channel' ? c.invite : null,
     peer: peer ? publicUser(peer) : null, mine: c.creator === u.id,
-    canPost: c.type !== 'channel' || c.creator === u.id || u.role === 'owner',
+    avatar: peer ? peer.avatar : c.avatar, manage: canManage(u, c), voice: rooms.get(c.id)?.size || 0,
+    canPost: c.type !== 'channel' || canManage(u, c),
     last: last ? { kind: last.kind, text: (last.body || '').replace(/\][^\]\[]+\[/g, '•••').slice(0, 60), at: last.created } : null
   };
 }
@@ -114,6 +132,15 @@ function messagesView(u, c) {
 const MIME = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm',
   'audio/webm': 'weba', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'audio/mpeg': 'mp3' };
 const TYPES = Object.fromEntries(Object.entries(MIME).map(([k, v]) => [v, k]));
+
+function saveJpeg(data) {
+  const match = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(data || ''));
+  const bytes = match && Buffer.from(match[1], 'base64');
+  if (!bytes || bytes.length > 500000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) fail(400, 'عکس نامعتبر');
+  const name = crypto.randomBytes(16).toString('hex') + '.jpg';
+  fs.writeFileSync(path.join(C.UPLOAD_DIR, name), bytes);
+  return '/uploads/' + name;
+}
 
 function saveMessage(u, c, b) {
   const kind = String(b.kind || 'text');
@@ -251,6 +278,62 @@ function api(req, res, url, b) {
     notify(c.id);
     return { id: c.id };
   }
+  if (route === 'GET /members') {
+    const c = chatFor(u, url.searchParams.get('chat'));
+    if (!isGroup(c) || (c.type === 'channel' && !canManage(u, c))) fail(403, 'فهرست اعضا در دسترس نیست');
+    return {
+      canPromote: c.creator === u.id || u.role === 'owner',
+      members: D.all('SELECT u.* FROM users u JOIN members m ON m.user_id=u.id WHERE m.chat_id=? ORDER BY u.name LIMIT 1000', c.id)
+        .map(o => ({ ...publicUser(o), creator: o.id === c.creator, admin: isChatAdmin(o.id, c.id) }))
+    };
+  }
+  if (route === 'POST /admins') {
+    const c = chatFor(u, b.chatId);
+    if (!isGroup(c) || (c.creator !== u.id && u.role !== 'owner')) fail(403, 'فقط سازنده می‌تواند ادمین تعیین کند');
+    const other = D.get('SELECT u.* FROM users u JOIN members m ON m.user_id=u.id WHERE m.chat_id=? AND u.id=?', c.id, Number(b.userId));
+    if (!other || other.id === c.creator || other.role === 'guest') fail(400, 'کاربر نامعتبر');
+    if (b.on === true) D.run('INSERT OR IGNORE INTO admins VALUES(?,?)', c.id, other.id);
+    else D.run('DELETE FROM admins WHERE chat_id=? AND user_id=?', c.id, other.id);
+    notify(c.id);
+    return { ok: true };
+  }
+  if (route === 'POST /chat-photo') {
+    const c = chatFor(u, b.chatId);
+    if (!canManage(u, c)) fail(403, 'فقط مدیر');
+    const file = saveJpeg(b.data);
+    D.run('UPDATE chats SET avatar=? WHERE id=?', file, c.id);
+    if (c.avatar) fs.rmSync(path.join(C.UPLOAD_DIR, path.basename(c.avatar)), { force: true });
+    notify(c.id);
+    return { ok: true };
+  }
+  if (route.startsWith('POST /voice/')) {
+    const c = chatFor(u, b.chatId);
+    if (c.type !== 'group') fail(400, 'گفتگوی صوتی فقط برای گروه است');
+    if (route === 'POST /voice/leave') {
+      if (rooms.get(c.id)?.get(String(b.peer)) === u.id) leaveVoice(u.id, c.id);
+      return { ok: true };
+    }
+    if (route === 'POST /voice/join') {
+      if (!streams.has(u.id)) fail(409, 'اتصال برقرار نیست؛ دوباره امتحان کنید');
+      leaveVoice(u.id);
+      if ((rooms.get(c.id)?.size || 0) >= C.VOICE_MAX) fail(409, 'گفتگو پر است');
+      const room = rooms.get(c.id) || new Map();
+      const peers = [...room.keys()];
+      const peer = crypto.randomBytes(8).toString('hex');
+      room.set(peer, u.id);
+      rooms.set(c.id, room);
+      notify(c.id);
+      return { peer, peers, ice: C.ICE };
+    }
+    if (route === 'POST /voice/signal') {
+      const room = rooms.get(c.id);
+      if (room?.get(String(b.from)) !== u.id || !room.has(String(b.to))) fail(404, 'طرف گفتگو نیست');
+      if (!b.data || JSON.stringify(b.data).length > 20000) fail(400, 'نامعتبر');
+      push([room.get(String(b.to))], { voice: c.id, from: String(b.from), to: String(b.to), data: b.data });
+      return { ok: true };
+    }
+    fail(404, 'not found');
+  }
   if (route === 'POST /send') {
     const c = chatFor(u, b.chatId);
     assertCanPost(u, c);
@@ -305,13 +388,9 @@ function api(req, res, url, b) {
     return { ok: true };
   }
   if (route === 'POST /avatar') {
-    const match = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.data || ''));
-    const bytes = match && Buffer.from(match[1], 'base64');
-    if (!bytes || bytes.length > 500000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) fail(400, 'عکس نامعتبر');
-    const name = crypto.randomBytes(16).toString('hex') + '.jpg';
-    fs.writeFileSync(path.join(C.UPLOAD_DIR, name), bytes);
+    const file = saveJpeg(b.data);
     const old = D.get('SELECT avatar FROM users WHERE id=?', u.id).avatar;
-    D.run('UPDATE users SET avatar=? WHERE id=?', '/uploads/' + name, u.id);
+    D.run('UPDATE users SET avatar=? WHERE id=?', file, u.id);
     if (old) fs.rmSync(path.join(C.UPLOAD_DIR, path.basename(old)), { force: true });
     return { ok: true };
   }
@@ -408,13 +487,13 @@ const server = http.createServer(async (req, res) => {
         clearInterval(beat); clearTimeout(expiry);
         streams.get(u.id)?.delete(res);
         D.run('UPDATE users SET last_seen=? WHERE id=?', Date.now(), u.id);
-        if (!streams.get(u.id)?.size) streams.delete(u.id);
+        if (!streams.get(u.id)?.size) { streams.delete(u.id); leaveVoice(u.id); }
       });
       return;
     }
     if (url.pathname.startsWith('/api/')) {
       if (req.method === 'POST' && !String(req.headers['content-type']).startsWith('application/json')) fail(415, 'JSON لازم است');
-      if (req.method === 'POST' && ['/api/send', '/api/gif-add', '/api/avatar'].includes(url.pathname) && !userOf(req)) fail(401, 'وارد شوید');
+      if (req.method === 'POST' && ['/api/send', '/api/gif-add', '/api/avatar', '/api/chat-photo'].includes(url.pathname) && !userOf(req)) fail(401, 'وارد شوید');
       const b = req.method === 'POST' ? await body(req) : {};
       return json(200, api(req, res, url, b));
     }

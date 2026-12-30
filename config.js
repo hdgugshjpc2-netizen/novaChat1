@@ -14,6 +14,8 @@ module.exports = {
   TELEGRAM_API: env.TELEGRAM_API || 'https://api.telegram.org',
   OWNER_TG: String(env.OWNER_TELEGRAM_ID || ''),
   ADMIN_TG: String(env.ADMIN_TELEGRAM_IDS || '').split(/[,،\s]+/).filter(Boolean),
+  ICE: [{ urls: 'stun:stun.l.google.com:19302' }, ...(env.TURN_URL ? [{ urls: env.TURN_URL.split(','), username: env.TURN_USER || '', credential: env.TURN_PASS || '' }] : [])],
+  VOICE_MAX: 8,
   SECRET: env.JWT_SECRET || crypto.randomBytes(32).toString('hex'),
   DB_PATH: DB,
   UPLOAD_DIR: path.join(path.dirname(DB), 'uploads'),

@@ -27,6 +27,8 @@ CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
 `);
 
 db.exec('CREATE TABLE IF NOT EXISTS reads(chat_id INTEGER, user_id INTEGER, last_id INTEGER, PRIMARY KEY(chat_id,user_id))');
+db.exec('CREATE TABLE IF NOT EXISTS admins(chat_id INTEGER, user_id INTEGER, PRIMARY KEY(chat_id,user_id))');
+try { db.exec('ALTER TABLE chats ADD COLUMN avatar TEXT'); } catch (e) { if (!/duplicate column/.test(e.message)) throw e; }
 for (const col of ['avatar TEXT', 'bio TEXT', 'show_phone INTEGER DEFAULT 0', 'hide_seen INTEGER DEFAULT 0', 'last_seen INTEGER']) {
   try { db.exec('ALTER TABLE users ADD COLUMN ' + col); } catch (e) { if (!/duplicate column/.test(e.message)) throw e; }
 }
