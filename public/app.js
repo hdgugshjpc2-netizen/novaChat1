@@ -4,12 +4,12 @@ const ART_STICKERS = ["👑 سلطان","⚡ طوفانی","🔥 بمب انرژ
 const L = {
   fa: { normal: 'ورود عادی', guest: 'ورود مهمان', pro: 'ورود پرو', owner: 'راه‌اندازی مالک', phone: 'شماره موبایل', code: 'کد ۱۰ رقمی', user: 'نام کاربری', pass: 'رمز عبور', enter: 'ورود', back: 'بازگشت',
     hint: 'در ربات تلگرام /start بزنید و شماره خود را بفرستید. شماره و گزارش ورود برای مالک قابل مشاهده است.', chats: 'چت‌ها', contacts: 'مخاطبین', calls: 'تماس‌ها', settings: 'تنظیمات',
-    all: 'همه', group: 'گروه', channel: 'کانال', saved: 'ذخیره‌ها', new: 'ساخت گروه/کانال', join: 'پیوستن با لینک', title: 'نام', write: 'پیام خود را بنویسید…', gifSend: 'ارسال GIF از گوشی', gifAdd: 'افزودن به کتابخانه', edit: 'ویرایش پروفایل', share: 'اشتراک‌گذاری', buy: 'خرید پریمیوم', buyHint: 'در ربات تلگرام دستور /request را بفرستید.', privacy: 'حساب کاربری و حریم خصوصی', blockedList: 'لیست مسدودشده‌ها', look: 'شخصی‌سازی و تم‌ها', fontSize: 'اندازه فونت پیام', corners: 'تیزی گوشه‌های پیام', media: 'رسانه', auto: 'دانلود خودکار رسانه‌ها', typing: 'در حال نوشتن…', chatPhoto: 'تغییر عکس', creator: 'سازنده', adminWord: 'ادمین', promote: 'ادمین کن', demote: 'برداشتن ادمین', voice: 'گفتگوی صوتی', leave: 'خروج', tapAudio: 'برای پخش صدا صفحه را لمس کنید', voiceFail: 'اتصال صوتی برقرار نشد', hidePhone: 'مخفی کردن شماره', hideSeen: 'مخفی کردن آخرین بازدید', lastSeen: 'آخرین بازدید', seenHidden: 'آخرین بازدید مخفی', phoneHidden: 'مخفی', online: 'آنلاین', stickerWord: 'استیکر', bio: 'بیو', photo: 'عکس پروفایل', nocalls: 'تماس صوتی و تصویری در این نسخه وجود ندارد.',
+    all: 'همه', group: 'گروه', channel: 'کانال', saved: 'ذخیره‌ها', new: 'ساخت گروه/کانال', join: 'پیوستن با لینک', title: 'نام', write: 'پیام خود را بنویسید…', gifSend: 'ارسال GIF از گوشی', gifAdd: 'افزودن به کتابخانه', edit: 'ویرایش پروفایل', share: 'اشتراک‌گذاری', buy: 'خرید پریمیوم', buyHint: 'در ربات تلگرام دستور /request را بفرستید.', privacy: 'حساب کاربری و حریم خصوصی', blockedList: 'لیست مسدودشده‌ها', look: 'شخصی‌سازی و تم‌ها', fontSize: 'اندازه فونت پیام', corners: 'تیزی گوشه‌های پیام', media: 'رسانه', auto: 'دانلود خودکار رسانه‌ها', typing: 'در حال نوشتن…', install: 'نصب برنامه', installHelp: 'اندروید: در Chrome منوی ⋮ و سپس «نصب برنامه» یا «افزودن به صفحه اصلی». ویندوز: در Chrome یا Edge آیکون نصب کنار نوار آدرس. اگر برنامه نصب شده، از فهرست برنامه‌ها بازش کنید.', chatPhoto: 'تغییر عکس', creator: 'سازنده', adminWord: 'ادمین', promote: 'ادمین کن', demote: 'برداشتن ادمین', voice: 'گفتگوی صوتی', leave: 'خروج', tapAudio: 'برای پخش صدا صفحه را لمس کنید', voiceFail: 'اتصال صوتی برقرار نشد', hidePhone: 'مخفی کردن شماره', hideSeen: 'مخفی کردن آخرین بازدید', lastSeen: 'آخرین بازدید', seenHidden: 'آخرین بازدید مخفی', phoneHidden: 'مخفی', online: 'آنلاین', stickerWord: 'استیکر', bio: 'بیو', photo: 'عکس پروفایل', nocalls: 'تماس صوتی و تصویری در این نسخه وجود ندارد.',
     reply: 'ریپلای', forward: 'فوروارد', copy: 'کپی', del: 'حذف', logout: 'خروج', theme: 'تم', rename: 'تغییر نام', admin: 'پنل مالک', verify: 'تیک آبی', ban: 'مسدود/رفع', block: 'مسدود کردن', unblock: 'رفع مسدودی',
     members: 'عضو', test: 'آزمایشی', invite: 'لینک دعوت', color: 'متن رنگی', ad: 'تبلیغ: با اکانت پرو، نوا چت را بدون تبلیغ تجربه کنید ✨', pick: 'یک گفتگو را انتخاب کنید', empty: 'هنوز چیزی نیست', send: 'ارسال' },
   en: { normal: 'Normal Login', guest: 'Guest Access', pro: 'Pro Login', owner: 'Owner Setup', phone: 'Phone number', code: '10-digit code', user: 'Username', pass: 'Password', enter: 'Sign in', back: 'Back',
     hint: 'Send /start to the Telegram bot and share your number. The owner can see numbers and login logs.', chats: 'Chats', contacts: 'Contacts', calls: 'Calls', settings: 'Settings',
-    all: 'All', group: 'Groups', channel: 'Channels', saved: 'Saved', new: 'New group/channel', join: 'Join by link', title: 'Name', write: 'Write a message…', gifSend: 'Send GIF from device', gifAdd: 'Add to library', edit: 'Edit profile', share: 'Share', buy: 'Buy premium', buyHint: 'Send /request to the Telegram bot.', privacy: 'Account & privacy', blockedList: 'Blocked users', look: 'Appearance', fontSize: 'Message font size', corners: 'Message corners', media: 'Media', auto: 'Auto-download media', typing: 'is typing…', chatPhoto: 'Change photo', creator: 'Creator', adminWord: 'Admin', promote: 'Make admin', demote: 'Remove admin', voice: 'Voice chat', leave: 'Leave', tapAudio: 'Tap the screen to play audio', voiceFail: 'Voice connection failed', hidePhone: 'Hide my number', hideSeen: 'Hide last seen', lastSeen: 'Last seen', seenHidden: 'Last seen hidden', phoneHidden: 'Hidden', online: 'online', stickerWord: 'Sticker', bio: 'Bio', photo: 'Profile photo', nocalls: 'Voice and video calls are not in this version.',
+    all: 'All', group: 'Groups', channel: 'Channels', saved: 'Saved', new: 'New group/channel', join: 'Join by link', title: 'Name', write: 'Write a message…', gifSend: 'Send GIF from device', gifAdd: 'Add to library', edit: 'Edit profile', share: 'Share', buy: 'Buy premium', buyHint: 'Send /request to the Telegram bot.', privacy: 'Account & privacy', blockedList: 'Blocked users', look: 'Appearance', fontSize: 'Message font size', corners: 'Message corners', media: 'Media', auto: 'Auto-download media', typing: 'is typing…', install: 'Install app', installHelp: 'Android: Chrome menu ⋮, then Install app or Add to Home screen. Windows: the install icon in the Chrome or Edge address bar. If already installed, open it from your apps.', chatPhoto: 'Change photo', creator: 'Creator', adminWord: 'Admin', promote: 'Make admin', demote: 'Remove admin', voice: 'Voice chat', leave: 'Leave', tapAudio: 'Tap the screen to play audio', voiceFail: 'Voice connection failed', hidePhone: 'Hide my number', hideSeen: 'Hide last seen', lastSeen: 'Last seen', seenHidden: 'Last seen hidden', phoneHidden: 'Hidden', online: 'online', stickerWord: 'Sticker', bio: 'Bio', photo: 'Profile photo', nocalls: 'Voice and video calls are not in this version.',
     reply: 'Reply', forward: 'Forward', copy: 'Copy', del: 'Delete', logout: 'Log out', theme: 'Theme', rename: 'Rename', admin: 'Owner panel', verify: 'Blue tick', ban: 'Ban/unban', block: 'Block', unblock: 'Unblock',
     members: 'members', test: 'test', invite: 'Invite link', color: 'Color text', ad: 'Ad: go Pro for an ad-free Nova Chat ✨', pick: 'Choose a chat', empty: 'Nothing here yet', send: 'Send' }
 };
@@ -222,7 +222,8 @@ async function loginScreen(mode) {
       btn(t('normal'), () => loginScreen('normal'), 'big cyan'),
       btn(t('guest'), async () => { await api('/auth/guest', {}); await boot(); }, 'big purple'),
       btn(t('pro'), () => loginScreen('pro'), 'big gold'),
-      ownerSetup ? btn(t('owner'), () => loginScreen('owner')) : null));
+      ownerSetup ? btn(t('owner'), () => loginScreen('owner')) : null,
+      installed() ? null : btn('📲 ' + t('install'), install)));
     return;
   }
   const fields = { normal: [['phone', 'phone'], ['code', 'code']], pro: [['username', 'user'], ['password', 'pass']], owner: [['phone', 'phone'], ['code', 'code'], ['password', 'pass']] }[mode];
@@ -327,6 +328,7 @@ async function drawSide() {
         isPro() ? setting('🌈 ' + t('color'), toggle(read('color', '') === '1', () => { write('color', read('color', '') === '1' ? '0' : '1'); return drawSide(); })) : null),
       card(t('media'), setting('⬇️ ' + t('auto'), toggle(read('auto', '1') === '1', () => { write('auto', read('auto', '1') === '1' ? '0' : '1'); drawMain(); if (current) loadMessages().catch(e => toast(e.message)); return drawSide(); }))));
     if (me.role === 'owner') list.append(el('div', { class: 'card glass gold-card' }, el('h3', {}, t('admin')), btn('☆ ' + t('admin'), adminPanel, 'gold')));
+    if (!installed()) list.append(btn('📲 ' + t('install'), install, 'cyan'));
     list.append(btn(t('logout'), async () => { await endCall(); await api('/logout', {}); signedOut(); }, 'purple'));
   }
   if (mine !== version) return;
@@ -541,6 +543,15 @@ addEventListener('resize', resize); resize();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame);
 
 addEventListener('click', () => { for (const p of call?.peers.values() || []) p.audio.play().catch(() => {}); });
+let installEvent = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
+async function install() {
+  if (!installEvent) return sheet(el('p', { dir: 'auto' }, t('installHelp')));
+  const e = installEvent; installEvent = null;
+  await e.prompt();
+}
+const installed = () => matchMedia('(display-mode: standalone)').matches;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(e => console.warn(e.message));
 prefs();
 (async () => {
   try {

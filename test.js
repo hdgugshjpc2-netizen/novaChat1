@@ -8,15 +8,17 @@ const { spawn } = require('node:child_process');
 
 const PORT = 3000 + Math.floor(Math.random() * 2000);
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-'));
-const queue = [], sent = [];
+const queue = [], sent = [], documents = [];
 let updateId = 1;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const telegram = http.createServer((req, res) => {
   let raw = '';
+  req.setEncoding('latin1');
   req.on('data', d => raw += d);
   req.on('end', async () => {
-    const b = JSON.parse(raw || '{}');
+    if (req.url.endsWith('/sendDocument')) { documents.push(Buffer.from(raw, 'latin1')); return res.end('{"ok":true}'); }
+    const b = JSON.parse(Buffer.from(raw, 'latin1').toString() || '{}');
     let result = true;
     if (req.url.endsWith('/getUpdates')) { if (!queue.length) await sleep(30); result = queue.splice(0); }
     else sent.push(b);
@@ -52,7 +54,7 @@ const client = () => {
     for (let i = 0; i < 100; i++) { try { await fetch(`http://127.0.0.1:${PORT}/api/status`); break; } catch { await sleep(50); } }
     const code = text => /\d{10}/.exec(text)[0];
     const owner = client(), user = client(), pro = client(), guest = client(), anon = client();
-    for (const p of ['/', '/app.js', '/styles.css']) await anon(p);
+    for (const p of ['/', '/app.js', '/styles.css', '/sw.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png']) await anon(p);
     await anon('/config.js', null, 404);
     await anon('/api/chats', null, 401);
 
@@ -189,6 +191,23 @@ const client = () => {
     await user('/api/voice/join', { chatId: room }, 409);
     await user('/api/voice/join', { chatId: channel }, 400);
     await user('/api/voice/signal', { chatId: room, from: 'a', to: 'b', data: {} }, 404);
+
+    await tg(5, { text: '/backup' });
+    assert.equal(documents.length, 0);
+    queue.push({ update_id: updateId++, message: { chat: { id: 1, type: 'private' }, from: { id: 1, first_name: 'x' }, text: '/backup' } });
+    for (let i = 0; i < 300 && !documents.length; i++) await sleep(10);
+    assert.equal(documents.length, 1);
+    const doc = documents[0];
+    const archive = path.join(dir, 'b.zip');
+    fs.writeFileSync(archive, doc.subarray(doc.indexOf('PK\x03\x04'), doc.lastIndexOf('PK\x05\x06') + 22));
+    const out = path.join(dir, 'restore');
+    require('node:child_process').execFileSync('python3', ['-I', '-m', 'zipfile', '-e', archive, out]);
+    const { DatabaseSync } = require('node:sqlite');
+    const restored = new DatabaseSync(path.join(out, 'nova.db'));
+    assert.ok(restored.prepare('SELECT COUNT(*) n FROM messages').get().n > 0);
+    assert.equal(restored.prepare('SELECT COUNT(*) n FROM sessions').get().n, 0);
+    restored.close();
+    assert.ok(fs.readdirSync(path.join(out, 'uploads')).length > 0);
 
     await guest('/api/auth/guest', {});
     await guest('/api/me');

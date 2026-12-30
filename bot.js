@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const C = require('./config');
 const D = require('./database');
+const backup = require('./backup');
 
 async function api(method, body) {
   const r = await fetch(`${C.TELEGRAM_API}/bot${C.BOT_TOKEN}/${method}`, {
@@ -38,6 +39,7 @@ const HELP = `دستورهای مالک:
 /ban آیدی  |  /unban آیدی
 /bg آیدی space|hearts|poetry|off  (یا ارسال عکس با کپشن /bg آیدی)
 /chats
+/backup  (بکاپ؛ روزی یک بار هم خودکار می‌رسد)
 /test آیدی‌کانال تعداد  (اعضای آزمایشی با برچسب جدا)`;
 
 async function savePhoto(fileId) {
@@ -78,6 +80,7 @@ async function ownerCommand(chat, text, photo) {
     const rows = D.all('SELECT * FROM logs ORDER BY id DESC LIMIT 40');
     return send(chat, rows.map(l => `${l.user_id} ${l.action} ${new Date(l.at).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran' })}`).join('\n') || 'لاگی نیست');
   }
+  if (cmd === '/backup') return backup.sendBackup().catch(e => { console.error('backup:', e.message); return send(chat, 'بکاپ ناموفق بود'); });
   if (cmd === '/chats') {
     return send(chat, D.all("SELECT * FROM chats WHERE type IN ('group','channel')").map(x => `${x.id} | ${x.type} | ${x.title}`).join('\n') || 'گروه یا کانالی نیست');
   }
@@ -160,6 +163,7 @@ async function handle(update) {
 
 async function start() {
   if (!C.BOT_TOKEN) return console.warn('TELEGRAM_BOT_TOKEN is not set: bot disabled');
+  backup.schedule();
   let offset = 0;
   for (;;) {
     try {

@@ -462,7 +462,9 @@ function body(req) {
   });
 }
 
-const STATIC = { '/': ['index.html', 'text/html'], '/styles.css': ['styles.css', 'text/css'], '/app.js': ['app.js', 'text/javascript'] };
+const STATIC = { '/': ['index.html', 'text/html'], '/styles.css': ['styles.css', 'text/css'], '/app.js': ['app.js', 'text/javascript'],
+  '/sw.js': ['sw.js', 'text/javascript'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
+  '/icon-192.png': ['icon-192.png', 'image/png'], '/icon-512.png': ['icon-512.png', 'image/png'] };
 
 const server = http.createServer(async (req, res) => {
   res.setHeader('x-content-type-options', 'nosniff');
@@ -521,7 +523,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (Object.hasOwn(STATIC, url.pathname)) {
       const [file, type] = STATIC[url.pathname];
-      res.writeHead(200, { 'content-type': type + '; charset=utf-8' });
+      res.writeHead(200, { 'content-type': type.startsWith('image/') ? type : type + '; charset=utf-8', 'cache-control': 'no-cache' });
       return res.end(fs.readFileSync(path.join(__dirname, 'public', file)));
     }
     fail(404, 'not found');
